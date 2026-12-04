@@ -195,7 +195,8 @@ organization, you create your own small integration project as a wrapper and sta
 your customizations. We currently provide examples of how to run KADAI as a Spring Boot application.
 
 > [!NOTE]
-> Only interested in how KADAI looks and feels? Try our [live demo](#live-demo) instead.
+> Want to see the example application's REST API in action? Explore its Swagger UI in our
+> [live demo](#live-demo).
 
 ### Requirements
 
@@ -210,29 +211,23 @@ your customizations. We currently provide examples of how to run KADAI as a Spri
 
 ### Run the Spring Boot example
 
-The [Spring Boot example](rest/kadai-rest-spring-example-boot) starts KADAI with the REST API and the
-web application on an in-memory H2 database filled with sample data.
+The [Spring Boot example](rest/kadai-rest-spring-example-boot) starts KADAI with the REST API on an
+in-memory H2 database filled with sample data.
 
-**1.** Build the web application *(optional, requires Node.js with Corepack)*:
-
-```bash
-cd web && corepack enable && yarn install && yarn build:prod && cd ..
-```
-
-**2.** Build KADAI:
+**1.** Build KADAI:
 
 ```bash
 ./mvnw clean install -DskipTests
 ```
 
-**3.** Start the example application:
+**2.** Start the example application:
 
 ```bash
 ./mvnw spring-boot:run -pl :kadai-rest-spring-example-boot
 ```
 
-**4.** Open <http://localhost:8080/kadai> and log in with username `teamlead-1` and password
-`teamlead-1`.
+**3.** Open <http://localhost:8080/kadai/swagger-ui/index.html> and log in with username
+`teamlead-1` and password `teamlead-1`.
 
 > [!TIP]
 > Add `-P history.plugin` or `-P dmn-routing.plugin` to the last command to try out the
@@ -316,11 +311,11 @@ each in the package `io.kadai.spi.<area>.api`:
 
 ## Live demo
 
-Our focus is mainly directed to the backend, but we maintain a demo frontend in Angular – check it
-out! Log in with username `teamlead-1` and password `teamlead-1`.
+Check out the example application's REST API in the Swagger UI of our live demo! Log in with
+username `teamlead-1` and password `teamlead-1`.
 
 <p>
-  <a href="https://kadai-io.azurewebsites.net/kadai/"><img alt="Open the live demo" src="https://img.shields.io/badge/Open_the_live_demo-2e8b73?style=for-the-badge&logo=angular&logoColor=white"></a>
+  <a href="https://kadai-io.azurewebsites.net/kadai/swagger-ui/index.html"><img alt="Open the live demo" src="https://img.shields.io/badge/Open_the_live_demo-2e8b73?style=for-the-badge&logo=angular&logoColor=white"></a>
 </p>
 
 <br>

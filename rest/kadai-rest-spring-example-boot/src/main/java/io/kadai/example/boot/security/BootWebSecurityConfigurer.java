@@ -123,7 +123,7 @@ public class BootWebSecurityConfigurer {
                   .permitAll()
                   .anyRequest()
                   .fullyAuthenticated())
-          .logout(logout -> logout.logoutSuccessUrl("http://localhost:4200/#").permitAll());
+          .logout(logout -> logout.logoutSuccessUrl("/swagger-ui/index.html").permitAll());
     } else {
       addLoginPageConfiguration(http);
     }
@@ -165,7 +165,7 @@ public class BootWebSecurityConfigurer {
             formLogin
                 .loginPage("/login")
                 .failureUrl("/login?error")
-                .defaultSuccessUrl("/index.html")
+                .defaultSuccessUrl("/swagger-ui/index.html")
                 .permitAll())
         .logout(logout ->
             logout
