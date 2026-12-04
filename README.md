@@ -315,7 +315,7 @@ Check out the example application's REST API in the Swagger UI of our live demo!
 username `teamlead-1` and password `teamlead-1`.
 
 <p>
-  <a href="https://kadai-io.azurewebsites.net/kadai/swagger-ui/index.html"><img alt="Open the live demo" src="https://img.shields.io/badge/Open_the_live_demo-2e8b73?style=for-the-badge&logo=angular&logoColor=white"></a>
+  <a href="https://kadai-io.azurewebsites.net/kadai/swagger-ui/index.html"><img alt="Open the live demo" src="https://img.shields.io/badge/Open_the_live_demo-2e8b73?style=for-the-badge"></a>
 </p>
 
 <br>

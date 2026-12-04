@@ -37,7 +37,7 @@ kadai/
 ## Technology Stack
 
 ### Backend
-- **Language:** Java 17+ (compiled with Java 25 in CI)
+- **Language:** Java 21 (the reactor pins `java.version` 21; the CI compile job uses `JAVA_VERSION: 21`, and a subset of the test matrix also runs on Java 25)
 - **Build tool:** Maven (use `./mvnw` wrapper)
 - **Framework:** Spring Boot 4.x
 - **Persistence:** MyBatis with SQL providers for H2, PostgreSQL, and DB2
