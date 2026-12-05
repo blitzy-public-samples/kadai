@@ -71,14 +71,6 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-thymeleaf</artifactId>
     </dependency>
-    <!-- Since kadai-web packs its content in /static, we do not have
-        to unpack it again. However, when any local change has to be done to that
-        folder you have to copy target/classes/static manually from kadai-web. -->
-    <dependency>
-      <groupId>io.kadai</groupId>
-      <artifactId>kadai-web</artifactId>
-      <version>${project.version}</version>
-    </dependency>
 
     <!-- test dependencies -->
     <dependency>

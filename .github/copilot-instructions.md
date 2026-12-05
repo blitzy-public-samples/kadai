@@ -27,13 +27,6 @@ kadai/
 ├── history/           # Task history and audit trail
 │   ├── kadai-simplehistory-provider
 │   └── kadai-simplehistory-rest-spring
-├── web/               # Angular frontend (workplace, admin, monitor)
-│   └── src/app/
-│       ├── workplace       # Task list and task processing UI
-│       ├── administration  # Workbasket & classification management
-│       ├── monitor         # KPI dashboards and service level monitoring
-│       ├── history         # Task history viewer
-│       └── shared          # Shared components, services, NGXS state
 ├── ci/                # SonarCloud coverage aggregation
 ├── docs/              # Architecture diagrams and images
 └── .github/           # GitHub Actions workflows, Dependabot, PR template
@@ -53,17 +46,6 @@ kadai/
 - **Testing:** JUnit 5, AssertJ, TestContainers, ArchUnit
 - **Code quality:** Checkstyle (Google Java Style), JaCoCo, SonarCloud
 - **Architecture validation:** ArchUnit
-
-### Frontend (`web/`)
-- **Framework:** Angular (latest) with standalone components
-- **Language:** TypeScript
-- **State management:** NGXS
-- **UI components:** Angular Material
-- **Package manager:** Yarn 4 (use `yarn` commands, not `npm`)
-- **Unit tests:** Vitest
-- **E2E tests:** Cypress
-- **Linting:** ESLint
-- **Formatting:** Prettier
 
 ---
 
@@ -85,33 +67,6 @@ kadai/
 ./mvnw -B install -pl lib/kadai-core -DskipTests
 ```
 
-### Frontend
-
-```bash
-cd web
-
-# Install dependencies
-yarn install
-
-# Development build
-yarn build
-
-# Production build
-yarn build:prod
-
-# Run unit tests
-yarn test
-
-# Run E2E tests (requires a running backend)
-yarn e2e-dev
-
-# Lint
-yarn lint
-
-# Format code
-yarn format
-```
-
 ---
 
 ## Coding Conventions
@@ -131,14 +86,6 @@ yarn format
 - Write tests with **JUnit 5** and **AssertJ** assertions.
 - Use **TestContainers** for database integration tests.
 - **ArchUnit** tests enforce the layer rules; do not break them when restructuring packages.
-
-### TypeScript / Angular Frontend
-
-- Use **standalone Angular components** (no NgModules).
-- Manage application state exclusively via **NGXS store**; do not use component-local mutable state for shared data.
-- Format with **Prettier** and lint with **ESLint** before committing.
-- Path alias `@task-routing/*` maps to `app/v2/task-routing/*`.
-- Target: ES2022 modules.
 
 ---
 
@@ -197,4 +144,4 @@ All PRs must satisfy the **Definition of Done** in `.github/pull_request_templat
 - Pipeline defined in `.github/workflows/continuous-integration.yml`.
 - Triggered on push to `master`, on pull requests, and on version tags (`v*.*.*`).
 - Steps: build → unit tests → integration tests → SonarCloud analysis.
-- Dependabot updates Maven, GitHub Actions, Docker, and npm dependencies daily.
+- Dependabot updates Maven, GitHub Actions, and Docker dependencies daily.
